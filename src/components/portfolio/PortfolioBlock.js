@@ -3,7 +3,7 @@ import IconLink from './IconLink';
 import { Box } from '@mui/material';
 
 // Theme-aware colors for portfolio
-const portfolioBorderColor = '#000000';
+const portfolioBorderColor = 'currentColor';
 const portfolioShadow = '0 2.8px 2.2px rgba(0, 0, 0, 0.034),\n' +
   '0 6.7px 5.3px rgba(0, 0, 0, 0.048),\n' +
   '0 12.5px 10px rgba(0, 0, 0, 0.06),\n' +
@@ -28,21 +28,23 @@ function PortfolioBlock(props) {
       boxSizing={'border-box'}
       width={'100%'}
     >
-      <Box
-        component={'img'}
-        src={image}
-        alt={'mockup'}
-        width={'100%'}
-        height={'220px'}
-        sx={{
-          objectFit: 'cover',
-          borderRadius: '25px',
-          boxShadow: portfolioShadow,
-          aspectRatio: { xs: '16/10', md: 'unset' },
-          maxWidth: '400px',
-        }}
-      />
-      <h1 style={{ 
+      {image && (
+        <Box
+          component={'img'}
+          src={image}
+          alt={title}
+          width={'100%'}
+          height={'220px'}
+          sx={{
+            objectFit: 'cover',
+            borderRadius: '25px',
+            boxShadow: portfolioShadow,
+            aspectRatio: { xs: '16/10', md: 'unset' },
+            maxWidth: '400px',
+          }}
+        />
+      )}
+      <h2 style={{ 
         fontSize: '1rem', 
         margin: '16px 0', 
         textAlign: 'center',
@@ -51,7 +53,7 @@ function PortfolioBlock(props) {
         minHeight: '48px',
         display: 'flex',
         alignItems: 'center'
-      }}>{title}</h1>
+      }}>{title}</h2>
       <Box
         className={'portfolio'}
         display={'flex'}

@@ -12,6 +12,7 @@ import ChatIcon from './common/ChatIcon';
 const Home = lazy(() => import('./home/Home'));
 const About = lazy(() => import('./about/About'));
 const Portfolio = lazy(() => import('./portfolio/Portfolio'));
+const Products = lazy(() => import('./products/Products'));
 
 /**
  * Loading spinner component displayed during lazy loading
@@ -120,6 +121,8 @@ export default function BaseLayout() {
               <Route exact path={'/'} element={<Home darkMode={darkMode} />} />
               {/* About page route */}
               <Route exact path={'/about'} element={<About />} />
+              {/* Products page route */}
+              <Route exact path={'/products'} element={<Products />} />
               {/* Portfolio page route */}
               <Route exact path={'/portfolio'} element={<Portfolio />} />
             </Routes>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Style from './Navbar.module.scss';
 import Toggler from './home/Toggler';
 import { Link, useLocation } from 'react-router-dom';
@@ -23,6 +23,11 @@ const links = [
     active: 'home',
   },
   {
+    name: 'Products',
+    to: '/products',
+    active: 'products',
+  },
+  {
     name: 'Portfolio',
     to: '/portfolio',
     active: 'portfolio',
@@ -35,6 +40,10 @@ export default function Navbar({ darkMode, handleClick }) {
     location.pathname === '/' ? 'home' : location.pathname.slice(1, location.pathname.length),
   );
 
+  useEffect(() => {
+    setActive(location.pathname === '/' ? 'home' : location.pathname.slice(1));
+  }, [location.pathname]);
+
   return (
     <Box component={'nav'} width={'100%'} padding={'16px 0'}>
       <Box
@@ -42,8 +51,9 @@ export default function Navbar({ darkMode, handleClick }) {
         display={'flex'}
         justifyContent={'center'}
         alignItems={'center'}
-        gap={{ xs: '1rem', md: '4rem' }}
-        fontSize={'1rem'}
+        gap={{ xs: '0.5rem', sm: '1rem', md: '4rem' }}
+        fontSize={{ xs: '0.8rem', sm: '1rem' }}
+        whiteSpace={'nowrap'}
         margin={'0'}
         padding={'0'}
         listStyle={'none'}

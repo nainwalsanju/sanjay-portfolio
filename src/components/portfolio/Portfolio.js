@@ -14,6 +14,9 @@ export default function Portfolio() {
         margin: '0 auto'
       }}
     >
+      <Box component={'h1'} textAlign={'center'} fontSize={'2rem'} mb={'1rem'}>
+        Projects and experiments
+      </Box>
       <Grid 
         container 
         spacing={{ xs: 2, md: 3 }}

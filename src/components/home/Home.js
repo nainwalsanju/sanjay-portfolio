@@ -5,6 +5,7 @@ import classNames from 'classnames';
 import EmojiBullet from './EmojiBullet';
 import SocialIcon from './SocialIcon';
 import { Box } from '@mui/material';
+import { Link } from 'react-router-dom';
 import { info } from '../../assets/info/Info';
 
 export default function Home({ darkMode }) {
@@ -71,6 +72,21 @@ export default function Home({ darkMode }) {
           {info.socials.map((social, index) => (
             <SocialIcon key={index} link={social.link} icon={social.icon} label={social.label} />
           ))}
+        </Box>
+        <Box textAlign={'center'} mt={'1.5rem'} fontSize={'1rem'}>
+          <Box
+            component={Link}
+            to={'/products'}
+            sx={{
+              display: 'inline-block',
+              padding: '8px 20px',
+              border: '2px solid currentColor',
+              borderRadius: '25px',
+              '&:focus-visible': { outline: '3px solid currentColor', outlineOffset: '3px' },
+            }}
+          >
+            See my products
+          </Box>
         </Box>
       </Box>
     </Box>
