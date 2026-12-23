@@ -95,7 +95,7 @@ export const particleBgColors = () => {
 #### DeepSeek API Key
 The chat feature requires a DeepSeek API key:
 ```env
-REACT_APP_DEEPSEEK_API_KEY=your_deepseek_api_key_here
+DEEPSEEK_API_KEY=your_deepseek_api_key_here
 ```
 
 #### Google Analytics Credentials (Optional)
