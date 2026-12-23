@@ -174,6 +174,9 @@ section[id] { scroll-margin-top: 1rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media print {
+  /* printers leave backgrounds out, so all text must be dark, also for visitors in dark mode */
+  :root { --field: #fff; --title: #000; --paper: #fff; --ink: #000; --soft: #444; --line: #0003; }
+  .contact, .contact > div { background: none; color: #000; }
   .payments, .actions, .top nav { display: none; }
   body { font-size: 10pt; }
 }
