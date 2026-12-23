@@ -13,10 +13,11 @@
 <meta property="og:image" content="https://sanjaynainwal.vercel.app/img/ascend-now.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#5cc8e8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1c16" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="preload" href="/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/analytics.js" defer></script>
 <script src="/_vercel/insights/script.js" defer></script>
@@ -34,32 +35,31 @@
 }
 </script>
 </head>
-<body class="page-ascend">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <a class="name" href="/">Sanjay Nainwal</a>
   <nav aria-label="Main">
-    <a href="/#products">Products</a>
-    <a href="/work">Work</a>
-    <a href="/projects">Projects</a>
+    <a href="/#jobs">Work</a>
+    <a href="/products">Products</a>
     <a href="/resume.pdf">Resume</a>
     <a href="/#contact">Contact</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="intro-ascend">
+  <section class="page-head">
     <h1>Ascend finds the jobs and fills in the forms. You decide what gets sent.</h1>
-    <p>Every engineering job asks questions you have already answered somewhere else. Ascend prepares the whole application on your own computer, then waits for your yes.</p>
+    <p class="lead">Every engineering job asks questions you have already answered somewhere else. Ascend prepares the whole application on your own computer, then waits for your yes.</p>
     <p class="actions"><a class="button" data-event="ascend_interest" href="/#contact">Ask for early access</a></p>
-    <picture>
-      <source srcset="/img/ascend-now.avif" type="image/avif">
-      <img src="/img/ascend-now.jpg" width="1600" height="1000" alt="Ascend's main page: one question waiting for an answer and a list of prepared applications, each with a fit score and an Approve button. The jobs shown are demo data.">
+    <picture class="stage wide-shot ascend">
+      <source srcset="/img/ascend-now-720.avif 720w, /img/ascend-now.avif 1600w" sizes="(min-width: 72rem) 62rem, 88vw" type="image/avif">
+      <img fetchpriority="high" src="/img/ascend-now.jpg" width="1600" height="1000" alt="Ascend's main page: one question waiting for an answer and a list of prepared applications, each with a fit score and an Approve button. The jobs shown are demo data.">
     </picture>
   </section>
 
-  <section class="plain-text" aria-labelledby="how">
+  <section aria-labelledby="how">
     <h2 id="how">How it works</h2>
     <ol class="steps">
       <li><h3>It looks</h3><p>Twice a day it reads careers pages on Greenhouse, Ashby and Lever. It keeps roles open to someone in India and drops the job titles you don't want.</p></li>
@@ -67,13 +67,13 @@
       <li><h3>It fills in</h3><p>It answers what your resume and saved answers cover. Notice period, salary and work permission are never guessed: it asks you once and remembers.</p></li>
       <li><h3>You approve</h3><p>Read every answer, change what you like, then approve. Ascend sends it and watches your inbox for the reply.</p></li>
     </ol>
-    <picture>
+    <picture class="stage wide-shot ascend">
       <source srcset="/img/ascend-review.avif" type="image/avif">
       <img src="/img/ascend-review.jpg" width="1600" height="1000" alt="Reviewing one application in Ascend: every question with its prepared answer in an editable box. The answers shown are demo data." loading="lazy" decoding="async">
     </picture>
   </section>
 
-  <section class="plain-text" aria-label="Good to know">
+  <section aria-label="Good to know">
     <div class="pair">
       <div>
         <h2>Who it suits</h2>
@@ -94,7 +94,7 @@
     </div>
   </section>
 
-  <section class="plain-text" aria-labelledby="ask">
+  <section aria-labelledby="ask">
     <h2 id="ask">Try it early</h2>
     <p>Ascend is in early access. Write to me with the kind of role you are looking for and I'll send you the details.</p>
     <p class="actions"><a class="button" data-event="ascend_interest" href="/#contact">Ask for early access</a></p>
