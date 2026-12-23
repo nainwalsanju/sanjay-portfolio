@@ -20,7 +20,9 @@
 <link rel="preload" href="/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/payments.js" defer></script>
+<script src="/analytics.js" defer></script>
 <script src="/_vercel/insights/script.js" defer></script>
+<script src="/_vercel/speed-insights/script.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +49,8 @@
   <a class="name" href="/">Sanjay Nainwal</a>
   <nav aria-label="Main">
     <a href="#products">Products</a>
-    <a href="#work">Work</a>
+    <a href="/work">Work</a>
+    <a href="/projects">Projects</a>
     <a href="/resume.pdf">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -97,7 +100,7 @@
         <h3>Ascend</h3>
         <p class="lead">Finds engineering jobs, fills in the application, and sends it when you say yes.</p>
         <p>It runs on your own computer. It reads company careers pages, scores each job against your resume and prepares every answer it can. The questions only you can answer come to you once. Made for software engineers in India.</p>
-        <p class="actions"><a class="button" href="/ascend">How Ascend works</a> <a class="button plain" href="mailto:sanjaynainwal129@gmail.com?subject=Ascend%20early%20access">Ask for early access</a></p>
+        <p class="actions"><a class="button" href="/ascend">How Ascend works</a> <a class="button plain" data-event="ascend_interest" href="mailto:sanjaynainwal129@gmail.com?subject=Ascend%20early%20access">Ask for early access</a></p>
       </div>
       <picture>
         <source srcset="/img/ascend-now.avif" type="image/avif">
@@ -129,77 +132,33 @@
 
   <section class="work" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Work</h2>
+    <ol class="brief">
+      <li><span class="when">2026 to now</span> <span class="who"><a href="/work#flexera">Flexera</a> Senior Software Engineer</span> <span>Kubernetes autoscaling and cloud cost, and AI agents the engineering teams use.</span></li>
+      <li><span class="when">2025</span> <span class="who"><a href="/work#assettrace">AssetTrace</a> Contract, New York</span> <span>The backend base for a startup that helps people collect court judgments.</span></li>
+      <li><span class="when">2022 to 2025</span> <span class="who"><a href="/work#bharatpe">BharatPe</a> Software Development Engineer II</span> <span>Owned the payment platform: 50 million transactions a day, 99.99% available. Moved 10 billion records with no downtime.</span></li>
+      <li><span class="when">2022</span> <span class="who"><a href="/work#razorpay">Razorpay POS</a> Software Engineer</span> <span>A credit ledger used by more than 500 merchants.</span></li>
+      <li><span class="when">2022</span> <span class="who"><a href="/work#datafroth">Datafroth</a> Freelance</span> <span>The backend and payments of an online shop.</span></li>
+      <li><span class="when">2021</span> <span class="who"><a href="/work#virtuelly">Virtuelly</a> Contract, Seattle</span> <span>Live video for online events, for more than 1,000 people at once.</span></li>
+      <li><span class="when">2020 to 2021</span> <span class="who"><a href="/work#infosys">Infosys</a> Intern, then Systems Engineer</span> <span>Connected more than ten enterprise systems.</span></li>
+    </ol>
+    <p class="actions"><a class="button" href="/work">Read the full history</a> <a class="button plain" href="/projects">See every project</a></p>
+  </section>
 
-    <article class="job">
-      <header>
-        <h3>Flexera</h3>
-        <p>Senior Software Engineer<br><time datetime="2026-04">April 2026</time> to now</p>
-      </header>
+  <section class="help" id="help" aria-labelledby="help-title">
+    <h2 id="help-title">What I can help with</h2>
+    <div class="help-list">
       <div>
-        <p>I work on Spot Ocean and Spot Console, which run Kubernetes for customers and keep its cost down.</p>
-        <ul>
-          <li>Built more than 15 production APIs and services for autoscaling and compute cost, in Java, Spring Boot and Node.js.</li>
-          <li>Built access policies and admin sign-in that needs approval and expires on its own.</li>
-          <li>Built AI agents the engineering teams use, including one that takes a ticket to a pull request.</li>
-        </ul>
+        <h3>Systems that can't lose a payment</h3>
+        <p>Retries, failover, reconciliation, and moving live data without stopping the service. <a href="/work#bharatpe">How I did it at BharatPe</a>.</p>
       </div>
-    </article>
-
-    <article class="job">
-      <header>
-        <h3>BharatPe</h3>
-        <p>Software Development Engineer II<br><time datetime="2022-06">June 2022</time> to <time datetime="2025-08">August 2025</time></p>
-      </header>
       <div>
-        <p>I owned the core payment platform: more than 50 million transactions a day at 99.99% availability, on Java, Spring Boot and Kafka.</p>
-        <ul>
-          <li>Moved 10 billion records from RDS to Aurora with no downtime. Queries got 60% faster.</li>
-          <li>Moved streaming to Confluent Kafka in a week and tripled it to more than 2 million events a second.</li>
-          <li>Built the refund service and the fraud rule engine, and led a team of three engineers.</li>
-        </ul>
-        <figure class="recovery">
-          <figcaption>Time to recover from losing an AWS region, drawn to scale</figcaption>
-          <div class="bar before"><span>Before: 8 hours</span></div>
-          <div class="bar after"><span>After: 15 minutes</span></div>
-        </figure>
+        <h3>Backends in the cloud</h3>
+        <p>APIs, access control, Kubernetes, and a smaller bill at the end of the month. <a href="/work#flexera">What I do at Flexera</a>.</p>
       </div>
-    </article>
-
-    <article class="job">
-      <header>
-        <h3>Razorpay</h3>
-        <p>Software Engineer<br><time datetime="2022-01">January 2022</time> to <time datetime="2022-05">May 2022</time></p>
-      </header>
-      <div><p>Built a credit ledger used by more than 500 merchants. Reworked its database so lookups took half the time and storage cost 25% less.</p></div>
-    </article>
-
-    <article class="job">
-      <header>
-        <h3>Virtuelly</h3>
-        <p>Founding Software Engineer, contract<br><time datetime="2021-04">April 2021</time> to <time datetime="2021-12">December 2021</time></p>
-      </header>
-      <div><p>Built live video for online events, with room for more than 1,000 people at once.</p></div>
-    </article>
-
-    <article class="job">
-      <header>
-        <h3>Infosys</h3>
-        <p>Systems Engineer<br><time datetime="2020-02">February 2020</time> to <time datetime="2021-03">March 2021</time></p>
-      </header>
-      <div><p>Connected more than ten enterprise systems and built shop APIs for 50,000 users.</p></div>
-    </article>
-
-    <div class="tools">
-      <h2>What I work with</h2>
-      <dl>
-        <div><dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL, Rust, Bash</dd></div>
-        <div><dt>Services</dt><dd>Spring Boot, Node.js, FastAPI, Next.js, React Native, Kafka, SQS, SNS, Airflow</dd></div>
-        <div><dt>Data</dt><dd>PostgreSQL, Aurora, MySQL, MongoDB, Redis, Elasticsearch, Supabase</dd></div>
-        <div><dt>Cloud</dt><dd>AWS, GCP, Kubernetes, Docker, Terraform, GitHub Actions, Jenkins, Grafana, OpenTelemetry</dd></div>
-        <div><dt>AI</dt><dd>Multi-agent systems, model routing, retrieval, MCP tools, evaluation, sandboxed code execution</dd></div>
-        <div><dt>Degree</dt><dd>B.Tech in Computer Science, Graphic Era University, 2020</dd></div>
-      </dl>
-      <p>In the open: <a href="https://github.com/nainwalsanju/memlink-public">MemLink</a>, which runs jobs on a computer you trust over SSH. Older experiments: <a href="https://github.com/nainwalsanju/IOT-Botnet-attack-Detection-and-classification">spotting botnet attacks</a>, <a href="https://github.com/nainwalsanju/driver-drowsiness-detection">spotting sleepy drivers</a>, <a href="https://github.com/nainwalsanju/cartoonify_project">turning photos into cartoons</a>.</p>
+      <div>
+        <h3>AI that does real work</h3>
+        <p>Agents that finish a job and can't skip the checks, from a ticket to a pull request. <a href="/projects">What I've built with them</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -222,5 +181,6 @@
     </div>
   </section>
 </main>
+<footer class="foot"><p>This site counts visits with Google Analytics and Vercel, and shows no ads. If your browser sends Do Not Track, Google Analytics stays off.</p></footer>
 </body>
 </html>
