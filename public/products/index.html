@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products and projects: Sanjay Nainwal</title>
+<meta name="description" content="Products by Sanjay Nainwal: Ascend, PocketOps, Keyralo, Revel and AI-SDR, plus open source tools including MemLink, text2prompt and VoiceCode, with links to try them or read the code.">
+<link rel="canonical" href="https://sanjaynainwal.vercel.app/products">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sanjaynainwal.vercel.app/products">
+<meta property="og:title" content="Products and projects: Sanjay Nainwal">
+<meta property="og:description" content="Five products and the tools behind them, with links to try them or read the code.">
+<meta property="og:image" content="https://sanjaynainwal.vercel.app/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="preload" href="/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/analytics.js" defer></script>
+<script src="/_vercel/insights/script.js" defer></script>
+<script src="/_vercel/speed-insights/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="name" href="/">Sanjay Nainwal</a>
+  <nav aria-label="Main">
+    <a href="/#jobs">Work</a>
+    <a href="/products" aria-current="page">Products</a>
+    <a href="/resume.pdf">Resume</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <h1>Products I build and run on my own.</h1>
+    <p class="lead">Three are live, one is in early access and one is on the way. Below them are the open source tools I made along the road, and the first things I ever put on GitHub.</p>
+  </section>
+
+  <section id="products" aria-label="Products">
+    <article class="product" id="ascend">
+      <picture class="stage wide ascend">
+        <source srcset="/img/ascend-now-720.avif 720w, /img/ascend-now.avif 1600w" sizes="(min-width: 72rem) 62rem, 88vw" type="image/avif">
+        <img class="desk" src="/img/ascend-now.jpg" width="1600" height="1000" alt="Ascend's list of prepared applications, each with a fit score and an Approve button. The jobs shown are demo data." fetchpriority="high">
+      </picture>
+      <div class="product-text">
+        <div>
+          <h2>Ascend</h2>
+          <p class="soft">Early access</p>
+          <ul class="links"><li><a href="/ascend">How Ascend works</a></li><li><a data-event="ascend_interest" href="/#contact">Ask for early access</a></li></ul>
+        </div>
+        <div>
+          <h3>What it does</h3>
+          <p>Finds engineering jobs on company careers pages, scores each one against your resume, fills in the application and sends it when you say yes. It runs on your own computer.</p>
+        </div>
+        <div>
+          <h3>What took the work</h3>
+          <p>Never guessing. Notice period, salary and work permission are asked once and remembered, and nothing is sent without your approval unless you switch that on.</p>
+          <p class="soft">Python, FastAPI, Docker</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="pocketops">
+      <div class="stage pocketops">
+        <picture class="desk"><source srcset="/img/pocketops-720.avif 720w, /img/pocketops.avif 1400w" sizes="(min-width: 72rem) 48rem, 64vw" type="image/avif"><img src="/img/pocketops.jpg" width="1400" height="876" alt="The PocketOps home page: every coding agent, one place to run, review and ship." loading="lazy" decoding="async"></picture>
+        <picture class="phone"><source srcset="/img/pocketops-phone.avif" type="image/avif"><img src="/img/pocketops-phone.jpg" width="520" height="1066" alt="PocketOps on a phone, with pull requests waiting for a decision." loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="product-text">
+        <div>
+          <h2>PocketOps</h2>
+          <p class="on">Live</p>
+          <ul class="links"><li><a href="https://pocketops-web.vercel.app">Open PocketOps</a></li></ul>
+        </div>
+        <div>
+          <h3>What it does</h3>
+          <p>Runs Claude Code, Codex, OpenCode or another agent on your repo, in the cloud or on your own computer. You review the change, merge it and deploy it, from a laptop or a phone, on your own accounts.</p>
+        </div>
+        <div>
+          <h3>What took the work</h3>
+          <p>Agents that can't cheat. If a change skips, deletes or guts a test, the merge is blocked until a person says otherwise. A key or password is stopped before it reaches the git history.</p>
+          <p class="soft">Java 21, Spring Boot, React Native, PostgreSQL, Redis. Private code.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="keyralo">
+      <div class="stage keyralo">
+        <picture class="desk"><source srcset="/img/keyralo-720.avif 720w, /img/keyralo.avif 1400w" sizes="(min-width: 72rem) 48rem, 64vw" type="image/avif"><img src="/img/keyralo.jpg" width="1400" height="876" alt="The Keyralo home page: sell any property, from hello to keys." loading="lazy" decoding="async"></picture>
+        <picture class="phone"><source srcset="/img/keyralo-phone.avif" type="image/avif"><img src="/img/keyralo-phone.jpg" width="520" height="1066" alt="Keyralo on a phone." loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="product-text">
+        <div>
+          <h2>Keyralo</h2>
+          <p class="on">Live, first pilot</p>
+          <ul class="links"><li><a href="https://keyralo.vercel.app">Open Keyralo</a></li></ul>
+        </div>
+        <div>
+          <h3>What it does</h3>
+          <p>A sales desk for people who sell property. Questions from WhatsApp, ads and property pages land in one inbox. It suggests a reply, a person checks it and sends it, and the buyer is followed to a visit and a sale.</p>
+        </div>
+        <div>
+          <h3>What took the work</h3>
+          <p>Being right about prices and stock. Every suggested price comes from your own list, and a booked unit comes off sale everywhere, so nobody sells it twice.</p>
+          <p class="soft">Next.js, TypeScript, Supabase. Private code.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="revel">
+      <div class="stage revel">
+        <picture class="desk"><source srcset="/img/revel-720.avif 720w, /img/revel.avif 1400w" sizes="(min-width: 72rem) 48rem, 64vw" type="image/avif"><img src="/img/revel.jpg" width="1400" height="824" alt="The Revel home page: go to anything, or host it." loading="lazy" decoding="async"></picture>
+        <picture class="phone"><source srcset="/img/revel-phone.avif" type="image/avif"><img src="/img/revel-phone.jpg" width="520" height="1066" alt="Revel on a phone." loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="product-text">
+        <div>
+          <h2>Revel</h2>
+          <p class="on">Live</p>
+          <ul class="links"><li><a href="https://getrevel.vercel.app">Open Revel</a></li></ul>
+        </div>
+        <div>
+          <h3>What it does</h3>
+          <p>Things to do with people you haven't met yet. Save a spot, say hi in the event's chat and turn up. Or type an idea, get a poster for it, and host it yourself.</p>
+        </div>
+        <div>
+          <h3>What took the work</h3>
+          <p>The door. A ticket opens even without internet, and the host scans it as people arrive.</p>
+          <p class="soft">Node.js, Express, React, PostgreSQL. Private code.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="ai-sdr">
+      <div class="product-text">
+        <div>
+          <h2>AI-SDR</h2>
+          <p class="soft">In progress</p>
+        </div>
+        <div>
+          <h3>What it does</h3>
+          <p>Writes a sales team's first emails to other companies and handles what comes back. It reads up on each company, drafts the email, and can wait for a person to approve it before it goes out.</p>
+        </div>
+        <div>
+          <h3>What took the work</h3>
+          <p>Showing its reasons. Every step is written down, so you can see why it did what it did. It runs on the team's own OpenAI, Anthropic or Gemini key.</p>
+          <p class="soft">Next.js, TypeScript, Supabase. Private code.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="open-source" aria-labelledby="tools-title">
+    <h2 id="tools-title">Tools for developers</h2>
+    <ul class="items">
+      <li id="memlink">
+        <div><h3>MemLink</h3><p class="soft">Rust, 2026</p></div>
+        <div>
+          <p>Runs a job on a second computer you trust, over SSH, and brings back the logs and files. In its own benchmark, three test runs took 1.8 seconds as one MemLink job and 3.5 seconds one by one.</p>
+          <ul class="links"><li><a href="https://github.com/nainwalsanju/memlink-public">Source on GitHub</a></li></ul>
+        </div>
+      </li>
+      <li id="text2prompt">
+        <div><h3>text2prompt</h3><p class="soft">Python, macOS, 2026</p></div>
+        <div>
+          <p>Turns a rough idea into a full prompt from the Mac menu bar. It uses Apple's on-device model, so nothing leaves the Mac.</p>
+          <ul class="links"><li><a href="https://github.com/nainwalsanju/text2prompt">Source on GitHub</a></li></ul>
+        </div>
+      </li>
+      <li id="voicecode">
+        <div><h3>VoiceCode</h3><p class="soft">Tauri, React, FastAPI, Whisper, 2026</p></div>
+        <div>
+          <p>A desktop app for talking to coding agents: speak, and each agent answers in its own voice.</p>
+          <ul class="links"><li><a href="https://github.com/nainwalsanju/VoiceCode">Source on GitHub</a></li></ul>
+        </div>
+      </li>
+      <li id="this-site">
+        <div><h3>This website</h3><p class="soft">HTML and CSS, 2026</p></div>
+        <div>
+          <p>Plain files with nothing to install or build, so there is nothing to go out of date. The five-bank picture on the front page is a small script.</p>
+          <ul class="links"><li><a href="https://sanjaynainwal.vercel.app/">Open the site</a></li><li><a href="https://github.com/nainwalsanju/sanjay-portfolio">Source on GitHub</a></li></ul>
+        </div>
+      </li>
+      <li id="openreview">
+        <div><h3>openReview</h3><p class="soft">Python, 2026. Private code.</p></div>
+        <div>
+          <p>An AI code reviewer that says less. Before it calls something a bug, it writes a test that fails because of it.</p>
+        </div>
+      </li>
+      <li id="factory">
+        <div><h3>Software factory</h3><p class="soft">Node.js, Docker, OpenTelemetry, 2026. Private code.</p></div>
+        <div>
+          <p>How I build all of this alone. Several coding agents work in separate copies of the code, every change has to pass the checks, and a daily inspection reads the logs.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="early" aria-labelledby="early-title">
+    <h2 id="early-title">Where it started</h2>
+    <ul class="items">
+      <li>
+        <div><h3>Sleepy driver alarm</h3><p class="soft">Python, OpenCV, 2021</p></div>
+        <div><p>Watches a driver's eyes through a webcam and sounds an alarm when they close.</p><ul class="links"><li><a href="https://github.com/nainwalsanju/driver-drowsiness-detection">Source on GitHub</a></li></ul></div>
+      </li>
+      <li>
+        <div><h3>Cartoonify</h3><p class="soft">Django, OpenCV, 2021</p></div>
+        <div><p>Turns a photo into a cartoon in the browser.</p><ul class="links"><li><a href="https://github.com/nainwalsanju/cartoonify_project">Source on GitHub</a></li></ul></div>
+      </li>
+      <li>
+        <div><h3>Image processing</h3><p class="soft">MATLAB, 2019</p></div>
+        <div><p>Filters, edges and shapes, written out by hand at college.</p><ul class="links"><li><a href="https://github.com/nainwalsanju/image_proceesing_utilities">Source on GitHub</a></li></ul></div>
+      </li>
+      <li>
+        <div><h3>Image encryption</h3><p class="soft">Java, 2018</p></div>
+        <div><p>Locks and unlocks a picture with a key.</p><ul class="links"><li><a href="https://github.com/nainwalsanju/IMAGE-ENCRYPTION-JAVA">Source on GitHub</a></li></ul></div>
+      </li>
+    </ul>
+    <p class="actions"><a class="button" href="/#contact">Write to me</a> <a class="button quiet" href="https://github.com/nainwalsanju">Everything on GitHub</a></p>
+  </section>
+</main>
+<footer class="foot"><p>This site counts visits with Google Analytics and Vercel, and shows no ads. If your browser sends Do Not Track, Google Analytics stays off.</p></footer>
+</body>
+</html>

@@ -1,5 +1,6 @@
 // The payments picture: 579 squares a second (50 million a day) crossing five banks.
 // Take a bank down and its payments move to the banks still up; with none up, they wait and then catch up.
+// Green squares went straight through. Dark ones were moved from a bank that went down. Colours come from site.css.
 (() => {
   const RATE = 50e6 / 86400; // payments per second
   const CROSSING = 2.6; // seconds from one side to the other
@@ -22,7 +23,7 @@
   let playing = !calm.matches;
   let visible = true;
   let last = 0;
-  let width = 0, height = 0;
+  let width = 0, height = 0, tops = [], tall = 0, green = "", dark = "";
 
   const open = () => up.flatMap((ok, i) => (ok ? [i] : []));
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -35,6 +36,15 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    tops = lanes.map((lane) => lane.offsetTop);
+    tall = lanes[0].offsetHeight;
+    colours();
+  }
+
+  function colours() {
+    const css = getComputedStyle(document.documentElement);
+    green = css.getPropertyValue("--run");
+    dark = css.getPropertyValue("--ink");
     draw();
   }
 
@@ -59,6 +69,7 @@
         p.from = p.lane;
         p.lane = pick(banks);
         p.move = 0;
+        p.moved = true;
         count.moved++;
       }
       p.move = Math.min(1, p.move + dt / MOVE);
@@ -71,14 +82,13 @@
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#26140b";
-    const lane = height / lanes.length;
-    const size = width < 600 ? 2 : lane > 56 ? 4 : 3;
-    const rows = Math.floor((lane - size * 2) / (size * 2)); // squares sit on a grid, like the cells of a QR code
+    const size = 3, pad = 7;
+    const rows = Math.floor((tall - pad * 2 + size) / (size * 2)); // squares sit on a grid, like the cells of a QR code
     for (const p of payments) {
-      const y = (n) => n * lane + size + Math.floor(p.row * rows) * size * 2 + size / 2;
+      const y = (n) => tops[n] + pad + Math.floor(p.row * rows) * size * 2;
       const ease = p.move * p.move * (3 - 2 * p.move);
-      ctx.fillRect(p.x * width, y(p.from) + (y(p.lane) - y(p.from)) * ease, size, size);
+      ctx.fillStyle = p.moved ? dark : green;
+      ctx.fillRect(pad + p.x * (width - pad * 2 - size), y(p.from) + (y(p.lane) - y(p.from)) * ease, size, size);
     }
     for (const n in out) out[n].textContent = count[n].toLocaleString("en-IN");
   }
@@ -117,6 +127,7 @@
   document.getElementById("readout").hidden = false;
 
   new ResizeObserver(resize).observe(canvas);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colours);
   new IntersectionObserver(([entry]) => {
     const was = visible;
     visible = entry.isIntersecting;
