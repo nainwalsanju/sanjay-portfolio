@@ -49,8 +49,10 @@ const Chat = ({ open, setOpen, darkMode }) => {
       setAttachment(null);
     } catch (error) {
       setMessages(prev => [...prev, {
+        id: Date.now(),
         role: 'assistant',
-        content: '⚠️ Sorry, I encountered an error. Please try again later.'
+        content: 'The assistant is unavailable right now. Please email sanjaynainwal129@gmail.com.',
+        time: new Date().toISOString()
       }]);
     } finally {
       setLoading(false);
