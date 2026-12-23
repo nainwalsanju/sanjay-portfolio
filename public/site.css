@@ -36,7 +36,7 @@ img { display: block; width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 0.16em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-section[id] { scroll-margin-top: 1rem; }
+section[id], article[id] { scroll-margin-top: 1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: var(--edge); top: -5rem; z-index: 2; background: var(--ink); color: var(--paper); padding: 0.75rem 1rem; }
 .skip:focus { top: 0.5rem; }
@@ -117,6 +117,22 @@ section[id] { scroll-margin-top: 1rem; }
 .tools dt { font-weight: 700; }
 .tools > p { margin-top: 1.5rem; }
 
+.work > .actions { margin-top: 2rem; }
+.brief { list-style: none; padding: 0; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; }
+.brief li { display: grid; gap: 0 var(--gap); max-width: none; padding-block: 1rem 0.9rem; border-bottom: 1px solid var(--line); }
+.brief .when, .who { color: var(--soft); }
+.who a { display: block; color: var(--ink); font-size: 1.9rem; font-weight: 800; font-stretch: 75%; line-height: 1.05; text-decoration-thickness: 0.05em; }
+.early { padding-left: 1.1rem; margin-top: 1rem; }
+.early li { margin-top: 0.6rem; }
+.early a { padding-block: 0.25rem; }
+#early > h2 { margin-bottom: 1.25rem; }
+
+/* ---- help ---- */
+.help { background: #d5de62; color: var(--note); padding: clamp(2.5rem, 6vw, 6rem) var(--edge); }
+.help h2 { font-size: clamp(2.8rem, 6vw, 6rem); margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+.help-list { display: grid; gap: 2rem var(--gap); }
+.help h3 { font-size: 1.9rem; line-height: 1; margin-bottom: 0.5rem; }
+
 /* ---- contact ---- */
 .contact { background: var(--magenta); color: #fff; display: grid; }
 .contact > div { padding: clamp(2.5rem, 6vw, 6rem) var(--edge); align-self: center; }
@@ -125,7 +141,21 @@ section[id] { scroll-margin-top: 1rem; }
 .contact img { object-fit: cover; object-position: 50% 30%; max-height: 80vh; }
 .address { font-size: clamp(1.3rem, 2.3vw, 2.1rem); font-weight: 700; margin-block: 1.5rem 1.25rem; }
 .contact ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
-.contact li a { display: inline-block; padding: 0.3rem 0.4rem; margin-inline: -0.4rem; }
+.contact li a { display: inline-block; min-width: 1.75rem; padding: 0.3rem 0.4rem; margin-inline: -0.4rem; }
+
+.foot { padding: 1.25rem var(--edge); color: var(--soft); font-size: 1rem; }
+
+/* ---- the Work and Projects pages ---- */
+.page-work { --page: #f27db5; }
+.page-projects { --page: #d5de62; }
+.page .top, .page-head { color: var(--note); background: var(--page); }
+.top [aria-current] { text-decoration: underline; text-decoration-thickness: 0.14em; }
+.page-head { padding: clamp(1rem, 1.6vw, 1.75rem) var(--edge) clamp(2rem, 4vw, 4rem); }
+.page-head h1 { font-size: clamp(3.2rem, min(8vw, 13vh), 10rem); line-height: 0.9; letter-spacing: -0.012em; }
+.page-head > p { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; margin-top: clamp(1.25rem, 2.6vw, 2.25rem); }
+.page .work:nth-of-type(2) > h2 { border-top: 0; }
+.page .work:last-of-type { padding-bottom: clamp(2rem, 4vw, 4rem); }
+.page .job:last-child { border-bottom: 0; }
 
 /* ---- the Ascend page ---- */
 .page-ascend .top, .page-ascend .intro-ascend { color: var(--note); background: var(--blue); }
@@ -148,8 +178,10 @@ section[id] { scroll-margin-top: 1rem; }
 .pair ul { padding-left: 1.1rem; }
 .pair li { margin-bottom: 0.5rem; }
 
+@media (max-width: 30rem) { .top nav { font-size: 1rem; gap: 0 0.85rem; } }
 @media (min-width: 48rem) {
-  .others, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .others, .steps, .help-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .brief li { grid-template-columns: 8rem minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; }
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .intro { grid-template-columns: minmax(0, 3fr) auto; }
   .payments-text { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
@@ -176,7 +208,7 @@ section[id] { scroll-margin-top: 1rem; }
 @media print {
   /* printers leave backgrounds out, so all text must be dark, also for visitors in dark mode */
   :root { --field: #fff; --title: #000; --paper: #fff; --ink: #000; --soft: #444; --line: #0003; }
-  .contact, .contact > div { background: none; color: #000; }
-  .payments, .actions, .top nav { display: none; }
+  .contact, .contact > div, .help, .page .top, .page-head { background: none; color: #000; }
+  .payments, .actions, .top nav, .foot { display: none; }
   body { font-size: 10pt; }
 }
