@@ -1,57 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link
-      rel="stylesheet"
-      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-      media="screen"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay Nainwal, senior software engineer</title>
+<meta name="description" content="Senior software engineer in Dehradun, India. Cloud infrastructure at Flexera, before that a payment platform handling 50 million transactions a day at BharatPe. Maker of Ascend, PocketOps, Keyralo and Revel.">
+<link rel="canonical" href="https://sanjaynainwal.vercel.app/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://sanjaynainwal.vercel.app/">
+<meta property="og:title" content="Sanjay Nainwal, senior software engineer">
+<meta property="og:description" content="I build systems that keep going when parts of them break.">
+<meta property="og:image" content="https://sanjaynainwal.vercel.app/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffc42e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3d2415" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="preload" href="/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/payments.js" defer></script>
+<script src="/_vercel/insights/script.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Sanjay Nainwal",
+    "url": "https://sanjaynainwal.vercel.app/",
+    "image": "https://sanjaynainwal.vercel.app/img/sanjay-1280.jpg",
+    "jobTitle": "Senior Software Engineer",
+    "worksFor": { "@type": "Organization", "name": "Flexera" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Graphic Era University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Dehradun", "addressCountry": "IN" },
+    "knowsAbout": ["Distributed systems", "Payment systems", "Cloud infrastructure", "Kubernetes", "AI agents"],
+    "sameAs": ["https://github.com/nainwalsanju", "https://www.linkedin.com/in/sanjay-nainwal/", "https://twitter.com/sanjay__nainwal", "https://stackoverflow.com/users/12658226/sanjay-nainwal"]
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <base href="/" />
-    <!-- Primary Meta Tags -->
-    <title>Sanjay Nainwal | Senior Software Engineer</title>
-    <meta name="title" content="Sanjay Nainwal | Senior Software Engineer">
-    <meta name="description" content="Senior software engineer in Dehradun, India, building distributed backends, cloud infrastructure and AI agents. Maker of Ascend, PocketOps, Keyralo and Revel.">
+<header class="top">
+  <a class="name" href="/">Sanjay Nainwal</a>
+  <nav aria-label="Main">
+    <a href="#products">Products</a>
+    <a href="#work">Work</a>
+    <a href="/resume.pdf">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sanjaynainwal.vercel.app/">
-    <meta property="og:title" content="Sanjay Nainwal | Senior Software Engineer">
-    <meta property="og:description" content="Senior software engineer in Dehradun, India, building distributed backends, cloud infrastructure and AI agents. Maker of Ascend, PocketOps, Keyralo and Revel.">
-    <meta property="og:image" content="https://sanjaynainwal.vercel.app/website.jpg">
+<main id="main">
+  <section class="hero">
+    <h1>I build systems that keep going when parts of them break.</h1>
+    <div class="intro">
+      <p>I'm a senior software engineer in Dehradun, India. I work on cloud infrastructure at Flexera. Before that I owned a payment platform at BharatPe that handled more than 50 million transactions a day. In my own time I build and run four products.</p>
+      <p class="actions"><a class="button" href="#products">See the products</a> <a class="button plain" href="mailto:sanjaynainwal129@gmail.com">Email me</a></p>
+    </div>
+  </section>
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://sanjaynainwal.vercel.app/">
-    <meta property="twitter:title" content="Sanjay Nainwal | Senior Software Engineer">
-    <meta property="twitter:description" content="Senior software engineer in Dehradun, India, building distributed backends, cloud infrastructure and AI agents. Maker of Ascend, PocketOps, Keyralo and Revel.">
-    <meta property="twitter:image" content="https://sanjaynainwal.vercel.app/website.jpg">
+  <!-- The five banks. Without JavaScript the lanes stay as a still picture and the buttons are hidden. -->
+  <section class="payments" aria-labelledby="payments-title">
+    <div class="lanes" id="lanes">
+      <div class="lane"><button type="button" hidden><b>Bank 1</b> <span>Take down</span></button></div>
+      <div class="lane"><button type="button" hidden><b>Bank 2</b> <span>Take down</span></button></div>
+      <div class="lane"><button type="button" hidden><b>Bank 3</b> <span>Take down</span></button></div>
+      <div class="lane"><button type="button" hidden><b>Bank 4</b> <span>Take down</span></button></div>
+      <div class="lane"><button type="button" hidden><b>Bank 5</b> <span>Take down</span></button></div>
+      <canvas id="flow" aria-hidden="true"></canvas>
+    </div>
+    <div class="payments-text">
+      <div>
+        <h2 id="payments-title">Take a bank down</h2>
+        <p>Fifty million payments a day is about 579 every second. Each square is one of them, at real speed. Take a bank down and its payments move to the ones still up. At BharatPe I built this kind of failover for QR payments, and it improved continuity by 35% across more than 15 partner banks.</p>
+      </div>
+      <div class="readout" id="readout" hidden>
+        <dl>
+          <div><dt>Settled</dt><dd data-n="settled">0</dd></div>
+          <div><dt>Moved to another bank</dt><dd data-n="moved">0</dd></div>
+          <div><dt>Waiting</dt><dd data-n="waiting">0</dd></div>
+        </dl>
+        <button type="button" class="button plain" id="pause">Pause</button>
+      </div>
+      <p class="sr" id="say" role="status"></p>
+    </div>
+  </section>
 
-    <style>
-      img {
-        -moz-user-select: none;
-        -khtml-user-select: none;
-        -webkit-user-select: none;
-        -o-user-select: none;
-        user-select: none;
-      }
-    </style>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  <section class="products" id="products" aria-labelledby="products-title">
+    <h2 id="products-title" class="sr">Products</h2>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <article class="ascend">
+      <div class="ascend-text">
+        <h3>Ascend</h3>
+        <p class="lead">Finds engineering jobs, fills in the application, and sends it when you say yes.</p>
+        <p>It runs on your own computer. It reads company careers pages, scores each job against your resume and prepares every answer it can. The questions only you can answer come to you once. Made for software engineers in India.</p>
+        <p class="actions"><a class="button" href="/ascend">How Ascend works</a> <a class="button plain" href="mailto:sanjaynainwal129@gmail.com?subject=Ascend%20early%20access">Ask for early access</a></p>
+      </div>
+      <picture>
+        <source srcset="/img/ascend-now.avif" type="image/avif">
+        <img src="/img/ascend-now.jpg" width="1600" height="1000" alt="Ascend's list of prepared applications, each with a fit score and an Approve button. The jobs shown are demo data." loading="lazy" decoding="async">
+      </picture>
+    </article>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+    <div class="others">
+      <article>
+        <a href="https://pocketops-web.vercel.app" class="shot" tabindex="-1" aria-hidden="true"><picture><source srcset="/img/pocketops.avif" type="image/avif"><img src="/img/pocketops.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></picture></a>
+        <h3><a href="https://pocketops-web.vercel.app">PocketOps</a></h3>
+        <p>Run a coding agent on any GitHub repo from your phone, with your own keys. It cannot skip the tests or commit a secret to make a build look green.</p>
+        <p class="built">Java 21, Spring Boot, React Native, PostgreSQL, Redis</p>
+      </article>
+      <article>
+        <a href="https://keyralo.vercel.app" class="shot" tabindex="-1" aria-hidden="true"><picture><source srcset="/img/keyralo.avif" type="image/avif"><img src="/img/keyralo.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></picture></a>
+        <h3><a href="https://keyralo.vercel.app">Keyralo</a></h3>
+        <p>A sales desk for people who sell property. It answers buyers on WhatsApp, books the visit and records the sale.</p>
+        <p class="built">Next.js, TypeScript, Supabase</p>
+      </article>
+      <article>
+        <a href="https://getrevel.vercel.app" class="shot" tabindex="-1" aria-hidden="true"><picture><source srcset="/img/revel.avif" type="image/avif"><img src="/img/revel.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></picture></a>
+        <h3><a href="https://getrevel.vercel.app">Revel</a></h3>
+        <p>Things to do with people you haven't met yet. Save a free spot, say hi in the chat and turn up, or host something yourself.</p>
+        <p class="built">Node.js, Express, React, PostgreSQL</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+
+    <article class="job">
+      <header>
+        <h3>Flexera</h3>
+        <p>Senior Software Engineer<br><time datetime="2026-04">April 2026</time> to now</p>
+      </header>
+      <div>
+        <p>I work on Spot Ocean and Spot Console, which run Kubernetes for customers and keep its cost down.</p>
+        <ul>
+          <li>Built more than 15 production APIs and services for autoscaling and compute cost, in Java, Spring Boot and Node.js.</li>
+          <li>Built access policies and admin sign-in that needs approval and expires on its own.</li>
+          <li>Put more than five AI agents to work in the team's development process, including one that takes a ticket to a pull request.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>BharatPe</h3>
+        <p>Software Development Engineer II<br><time datetime="2022-06">June 2022</time> to <time datetime="2025-08">August 2025</time></p>
+      </header>
+      <div>
+        <p>I owned the core payment platform: more than 50 million transactions a day at 99.99% availability, on Java, Spring Boot and Kafka.</p>
+        <ul>
+          <li>Moved 10 billion records from RDS to Aurora with no downtime. Queries got 60% faster.</li>
+          <li>Moved streaming to Confluent Kafka in a week and tripled it to more than 2 million events a second.</li>
+          <li>Built the refund service and the fraud rule engine, and led a team of three engineers.</li>
+        </ul>
+        <figure class="recovery">
+          <figcaption>Time to recover from losing an AWS region, drawn to scale</figcaption>
+          <div class="bar before"><span>Before: 8 hours</span></div>
+          <div class="bar after"><span>After: 15 minutes</span></div>
+        </figure>
+      </div>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Razorpay</h3>
+        <p>Software Engineer<br><time datetime="2022-01">January 2022</time> to <time datetime="2022-05">May 2022</time></p>
+      </header>
+      <div><p>Built a credit ledger used by more than 500 merchants. Reworked its database so lookups took half the time and storage cost 25% less.</p></div>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Virtuelly</h3>
+        <p>Founding Software Engineer, contract<br><time datetime="2021-04">April 2021</time> to <time datetime="2021-12">December 2021</time></p>
+      </header>
+      <div><p>Built live video for online events, with room for more than 1,000 people at once.</p></div>
+    </article>
+
+    <article class="job">
+      <header>
+        <h3>Infosys</h3>
+        <p>Systems Engineer<br><time datetime="2020-02">February 2020</time> to <time datetime="2021-03">March 2021</time></p>
+      </header>
+      <div><p>Connected more than ten enterprise systems and built shop APIs for 50,000 users.</p></div>
+    </article>
+
+    <div class="tools">
+      <h3>What I work with</h3>
+      <dl>
+        <div><dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL, Rust, Bash</dd></div>
+        <div><dt>Services</dt><dd>Spring Boot, Node.js, FastAPI, Next.js, React Native, Kafka, SQS, SNS, Airflow</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, Aurora, MySQL, MongoDB, Redis, Elasticsearch, Supabase</dd></div>
+        <div><dt>Cloud</dt><dd>AWS, GCP, Kubernetes, Docker, Terraform, GitHub Actions, Jenkins, Grafana, OpenTelemetry</dd></div>
+        <div><dt>AI</dt><dd>Multi-agent systems, model routing, retrieval, MCP tools, evaluation, sandboxed code execution</dd></div>
+        <div><dt>Degree</dt><dd>B.Tech in Computer Science, Graphic Era University, 2020</dd></div>
+      </dl>
+      <p>In the open: <a href="https://github.com/nainwalsanju/memlink-public">MemLink</a>, which runs jobs on a computer you trust over SSH. Older experiments: <a href="https://github.com/nainwalsanju/IOT-Botnet-attack-Detection-and-classification">spotting botnet attacks</a>, <a href="https://github.com/nainwalsanju/driver-drowsiness-detection">spotting sleepy drivers</a>, <a href="https://github.com/nainwalsanju/cartoonify_project">turning photos into cartoons</a>.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <picture>
+      <source srcset="/img/sanjay-640.avif 640w, /img/sanjay-1280.avif 1280w" sizes="(min-width: 60rem) 50vw, 100vw" type="image/avif">
+      <img src="/img/sanjay-1280.jpg" srcset="/img/sanjay-640.jpg 640w, /img/sanjay-1280.jpg 1280w" sizes="(min-width: 60rem) 50vw, 100vw" width="1280" height="1280" alt="Sanjay in a black jacket on a mountain track, with a snowy valley behind." loading="lazy" decoding="async">
+    </picture>
+    <div>
+      <h2 id="contact-title">Hiring, or want to try a product? Write to me.</h2>
+      <p class="address"><a href="mailto:sanjaynainwal129@gmail.com">sanjaynainwal129<wbr>@gmail.com</a></p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/sanjay-nainwal/">LinkedIn</a></li>
+        <li><a href="https://github.com/nainwalsanju">GitHub</a></li>
+        <li><a href="/resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://twitter.com/sanjay__nainwal">X</a></li>
+        <li><a href="https://stackoverflow.com/users/12658226/sanjay-nainwal">Stack Overflow</a></li>
+        <li><a href="https://leetcode.com/sanjay_nainwal/">LeetCode</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
 </html>
