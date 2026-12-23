@@ -29,4 +29,9 @@ footer {
   background-color: transparent;
   color: $dark;
   transition: all 400ms;
+
+  a,
+  a:visited {
+    color: $dark;
+  }
 }
