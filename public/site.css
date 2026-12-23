@@ -52,9 +52,9 @@ section[id] { scroll-margin-top: 1rem; }
 .top a:hover { text-decoration: underline; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
 .name { font-weight: 800; }
-.hero { background: var(--field); padding: clamp(1.25rem, 3vw, 3rem) var(--edge) clamp(1.75rem, 3vw, 2.75rem); }
-.hero h1 { color: var(--title); font-size: clamp(3.4rem, min(10.4vw, 17vh), 11.5rem); line-height: 0.9; letter-spacing: -0.012em; }
-.intro { display: grid; gap: 1.25rem var(--gap); margin-top: clamp(1.25rem, 2.6vw, 2.5rem); align-items: end; }
+.hero { background: var(--field); padding: clamp(1rem, 1.6vw, 1.75rem) var(--edge) clamp(1.75rem, 2.2vw, 2.25rem); }
+.hero h1 { color: var(--title); font-size: clamp(3.4rem, min(9vw, 14.5vh), 11.5rem); line-height: 0.9; letter-spacing: -0.012em; }
+.intro { display: grid; gap: 1.25rem var(--gap); margin-top: clamp(1.25rem, 1.9vw, 2rem); align-items: end; }
 .intro > p:first-child { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.42; max-width: 50rem; }
 
 /* ---- the five banks ---- */
@@ -62,7 +62,7 @@ section[id] { scroll-margin-top: 1rem; }
 .lanes { position: relative; }
 .lanes canvas { position: absolute; inset: 0 0 0 auto; width: calc(100% - var(--label)); height: 100%; pointer-events: none; }
 .lanes, .payments-text { --label: clamp(8.5rem, 15vw, 15rem); }
-.lane { height: clamp(3rem, 7vh, 4.5rem); background: var(--c); color: var(--note); }
+.lane { height: clamp(3rem, 6.5vh, 4.5rem); background: var(--c); color: var(--note); }
 .lane:nth-child(1) { --c: #c7b9ee; }
 .lane:nth-child(2) { --c: #5cc8e8; }
 .lane:nth-child(3) { --c: #f27db5; }
@@ -104,7 +104,7 @@ section[id] { scroll-margin-top: 1rem; }
 .job ul { margin-top: 0.9rem; padding-left: 1.1rem; }
 .job li { margin-top: 0.45rem; }
 .job li::marker { color: var(--soft); }
-.recovery { margin-top: 2rem; max-width: 46rem; }
+.recovery { margin-top: 2rem; max-width: 46rem; overflow: hidden; } /* the "after" label starts outside while the bar shrinks */
 .recovery figcaption { font-weight: 700; margin-bottom: 0.6rem; }
 .bar { height: 2.75rem; margin-top: 0.4rem; display: flex; align-items: center; white-space: nowrap; color: var(--note); }
 .bar span { padding: 0.15rem 0.7rem 0; }
@@ -112,7 +112,7 @@ section[id] { scroll-margin-top: 1rem; }
 .after { background: #f27db5; width: 3.125%; } /* 15 minutes out of 480 */
 .after span { margin-left: 100%; color: var(--ink); }
 .tools { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
-.tools h3 { font-size: clamp(2rem, 3.2vw, 3rem); margin-bottom: 1.25rem; }
+.tools h2 { font-size: clamp(2rem, 3.2vw, 3rem); margin-bottom: 1.25rem; }
 .tools dl > div { display: grid; gap: 0 var(--gap); padding-block: 0.45rem; }
 .tools dt { font-weight: 700; }
 .tools > p { margin-top: 1.5rem; }
@@ -129,8 +129,8 @@ section[id] { scroll-margin-top: 1rem; }
 
 /* ---- the Ascend page ---- */
 .page-ascend .top, .page-ascend .intro-ascend { color: var(--note); background: var(--blue); }
-.intro-ascend { padding: clamp(1.25rem, 3vw, 3rem) var(--edge) 0; --b: var(--note); --b-text: #fff; }
-.intro-ascend h1 { font-size: clamp(3.2rem, min(9vw, 15vh), 10rem); line-height: 0.9; letter-spacing: -0.012em; }
+.intro-ascend { padding: clamp(1rem, 1.6vw, 1.75rem) var(--edge) 0; --b: var(--note); --b-text: #fff; }
+.intro-ascend h1 { font-size: clamp(3.2rem, min(8vw, 13vh), 10rem); line-height: 0.9; letter-spacing: -0.012em; }
 .intro-ascend > p { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; margin-block: clamp(1.25rem, 2.6vw, 2.25rem) 1.25rem; }
 .intro-ascend picture { display: block; margin-top: clamp(2rem, 4vw, 4rem); background: linear-gradient(var(--blue) 60%, var(--paper) 0); margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
 .intro-ascend img { border: 2px solid var(--note); view-transition-name: ascend-picture; }
