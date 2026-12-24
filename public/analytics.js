@@ -27,7 +27,7 @@
   gtag("config", ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
 
   const place = (el) => el.closest("section[id], article[id], details[id], li[id]")?.id || (el.closest("header.top") ? "menu" : "page");
-  const PRODUCTS = { "pocketops-web.vercel.app": "PocketOps", "keyralo.vercel.app": "Keyralo", "getrevel.vercel.app": "Revel" };
+  const PRODUCTS = { "pocketops-web.vercel.app": "PocketOps", "keyralo.vercel.app": "Keyralo", "getrevel.vercel.app": "Revel", "ascendjobs.vercel.app": "Ascend" };
 
   addEventListener("click", (e) => {
     const el = e.target.closest("a, .lane button, summary");
