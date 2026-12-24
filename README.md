@@ -11,12 +11,24 @@ Plain HTML, one stylesheet and three small scripts. There is nothing to install 
 | The payments picture | `public/payments.js` |
 | The "How long do you have?" control | `public/time.js`, and the `10 seconds` rules in `public/site.css` |
 | What gets counted | `public/analytics.js` |
-| Resume | replace `public/resume.pdf` |
+| Resume | replace `public/resume.pdf`. It is made with RenderCV from the resume file kept with Ascend |
 | Old addresses, security headers | `vercel.json` |
 
-A new job goes in two places: a copy of one `<details class="row">` block in `index.html`, and the resume. Give the current one `class="when on"`: green always means "running now", so only current jobs and live products get it.
+A new job is a copy of one `<details class="row">` block. Give the current one `class="when on"`: green always means "running now", so only current jobs and live products get it.
 
 A project that is live links to its site. A project that is open source links to GitHub. One that is both gets both links.
+
+## When a detail changes
+
+A new job, title, date or link has to change everywhere it is shown:
+
+1. The resume file, then the PDF made from it, then `public/resume.pdf`.
+2. `public/index.html`: the job itself, the facts under the photo, and the details for search engines near the top (`jobTitle`, `worksFor`).
+3. For a product: `public/products/index.html`, its line on the front page, and `public/ascend/index.html` if it is Ascend.
+4. For a new page: `public/sitemap.xml`.
+5. Outside this repo: the [GitHub profile](https://github.com/nainwalsanju/nainwalsanju), LinkedIn, and any resume kept as a document.
+
+Share `https://sanjaynainwal.vercel.app/resume.pdf` instead of a file, and people always get the latest one. Only write what can be backed up in an interview.
 
 ## Who visits
 
@@ -38,6 +50,8 @@ Visitors from Europe, the UK and Switzerland are counted without cookies. Do Not
 ## Working on it
 
 **See it locally:** `cd public && python -m http.server`, then open http://localhost:8000
+
+**Publishing:** open a pull request. Vercel builds a preview, and merging to `main` puts it live. Aim for a Lighthouse score of 100 in all four categories, in light and dark.
 
 **Pictures** come as `.avif` with a `.jpg` for older browsers. Make both when you replace one:
 `ffmpeg -i new.png -vf scale=960:-2 -c:v libaom-av1 -still-picture 1 -crf 30 name.avif` and
